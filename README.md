@@ -1,82 +1,167 @@
-# Proyecto Fénix 🔥
+# Proyecto Fénix V2 🔥
 
-## Análisis Forense de Correos Masivo
+## Sistema de Análisis Forense de Correos - LATAM
 
-Sistema profesional para el análisis de correos electrónicos filtrados, con capacidad de:
+Sistema profesional para análisis masivo de correos filtrados con:
+- 📧 Procesamiento de 100K+ correos con extracción inteligente
+- 🧠 Motor quirúrgico de PDFs (ahorra 18-20 horas)
+- 🔍 Detección de datos sensibles en 18 países LATAM
+- 💀 Dashboard cinematográfico con efectos visuales
+- 📊 200+ instituciones en diccionario (bancos, gobiernos, municipios)
 
-- 📧 Procesar miles de correos EML con extracción de texto y PDFs
-- 🔍 Detectar datos sensibles (credenciales, financieros, médicos, legales, identidad)
-- 🌎 Identificar país de origen con patrones específicos de LATAM
-- 📊 Generar visualizaciones cinematográficas para presentaciones
-- 📄 Crear reportes ejecutivos detallados
+---
 
-## Inicio Rápido
+## 🚀 Inicio Rápido
 
 ```bash
-# 1. Hacer ejecutable el script
-chmod +x run_fenix.sh
+# 1. Copiar correos
+cp -r /ruta/correos/*.eml data/raw/
 
-# 2. Colocar correos en data/raw/
-cp /ruta/a/correos/*.eml data/raw/
+# 2. Ejecutar análisis
+./run_fenix.sh test       # Prueba 1,000 correos
+./run_fenix.sh full       # Análisis completo
 
-# 3. Ejecutar
-./run_fenix.sh
+# 3. Ver dashboard
+./launch_dashboard.sh     # http://localhost:8501
 ```
 
-## Modos de Ejecución
+---
 
-| Modo | Comando | Descripción |
-|------|---------|-------------|
-| Interactivo | `./run_fenix.sh` | Menú con opciones |
-| Completo | `./run_fenix.sh full` | Todos los correos |
-| Prueba | `./run_fenix.sh test 500` | N correos de prueba |
-| Análisis | `./run_fenix.sh analyze` | Solo con datos existentes |
-| Gráficos | `./run_fenix.sh visualize` | Solo visualizaciones |
+## 💡 Novedades V2
 
-## Estructura del Proyecto
+### Motor Inteligente de PDFs
+Solo extrae PDFs con contenido crítico (keywords):
+- Pólizas, contratos, facturas
+- DNI, pasaportes, identificaciones
+- Multas, demandas, procesos legales
+- Transferencias, cuentas bancarias
+
+**Ahorro:** 90% de PDFs saltados = ~20 horas menos de procesamiento
+
+### Dashboard Cinematográfico
+6 pestañas especializadas:
+1. **🎯 Command Center** - Métricas y mapas
+2. **☢️ Nuclear Zone** - Casos críticos con calavera animada
+3. **🏆 Hall of Shame** - Ranking de instituciones negligentes
+4. **🕵️ Forensic Inspector** - Visor de archivos
+5. **📊 Deep Analytics** - Análisis profundo
+6. **💀 Attack Vectors** - Escenarios de ataque
+
+**Efectos:** Matrix theme, sirena roja, animaciones CSS
+
+### Diccionario Masivo
+**200+ instituciones** por país:
+- Argentina: 60+ (AFIP, ANSES, bancos, municipios, seguros)
+- Venezuela: 35+ (SENIAT, SAIME, alcaldías, bancos)
+- Colombia: 45+ (DIAN, EPS, alcaldías, bancos)
+- Perú, Ecuador, Guatemala: 25-30 c/u
+
+---
+
+## 📂 Estructura
 
 ```
 proyecto-fenix/
-├── config/             # Configuración y patrones
+├── config/settings.py          # Diccionario de 200+ instituciones
 ├── src/
-│   ├── core/           # Procesamiento de emails
-│   ├── analytics/      # Análisis de riesgo
-│   └── visualization/  # Generación de gráficos
+│   ├── core/
+│   │   ├── email_processor.py         # Procesador de emails
+│   │   └── smart_pdf_processor.py     # Motor inteligente PDF
+│   ├── analytics/risk_analyzer.py     # Análisis de riesgo
+│   └── visualization/dashboard_generator.py
+├── dashboard/
+│   └── fenix_intelligence.py   # Dashboard Streamlit
 ├── data/
-│   ├── raw/            # Correos originales (.eml)
-│   ├── processed/      # Resultados en JSON/CSV
-│   └── reports/        # Reportes generados
-├── assets/graphs/      # Visualizaciones
-├── main.py             # Punto de entrada
-└── run_fenix.sh        # Script de ejecución
+│   ├── raw/                    # Correos .eml
+│   ├── processed/              # JSONs generados
+│   └── reports/                # Reportes ejecutivos
+├── main.py                     # Punto de entrada
+├── run_fenix.sh               # Script de análisis
+└── launch_dashboard.sh        # Lanzador de dashboard
 ```
 
-## Tipos de Datos Detectados
+---
 
-- **CREDENTIALS**: Contraseñas, tokens, PINs
-- **FINANCIAL**: CBU, cuentas, tarjetas, transferencias
-- **LEGAL**: Demandas, multas, embargos
-- **MEDICAL**: Diagnósticos, historias clínicas
-- **IDENTITY**: DNI, CUIT, RUT, CPF, RFC, CURP
-- **LOCATION**: Direcciones, coordenadas
+## 🎯 Tipos de Datos Detectados
 
-## Países Soportados
+| Categoría | Peso | Ejemplos |
+|-----------|------|----------|
+| **CREDENTIALS** | 100 | Contraseñas, tokens, PINs, claves |
+| **FINANCIAL** | 95 | CBU, CVU, tarjetas, cuentas |
+| **MEDICAL** | 95 | Diagnósticos, historias clínicas |
+| **LEGAL** | 90 | Multas, demandas, embargos |
+| **IDENTITY** | 85 | DNI, CUIT, RUT, CPF, RFC, pasaportes |
+| **LOCATION** | 75 | Direcciones, coordenadas GPS |
 
-Argentina, Chile, Colombia, México, Brasil, Perú, Ecuador, Venezuela, Uruguay, Paraguay, Bolivia, Costa Rica, Panamá, Rep. Dominicana, Guatemala, Honduras, El Salvador, Nicaragua.
+---
 
-## Salidas Generadas
+## 🌎 Países Soportados (18)
 
-- `data/processed/processed_emails.json` - Datos estructurados
-- `data/reports/fenix_report_*.json` - Reporte completo
-- `assets/graphs/*.html` - Gráficos interactivos
-- `assets/graphs/fenix_report_*.html` - Reporte HTML visual
+Argentina, Chile, Colombia, México, Bras il, Perú, Ecuador, Venezuela, 
+Uruguay, Paraguay, Bolivia, Costa Rica, Panamá, Rep. Dominicana, 
+Guatemala, Honduras, El Salvador, Nicaragua
 
-## Requisitos
+---
+
+## 💻 Requisitos
 
 - Python 3.8+
-- 4GB RAM mínimo (8GB recomendado para >50K correos)
-- Librerías: pandas, plotly, pdfplumber, beautifulsoup4
+- 8GB RAM recomendado
+- Espacio: ~500MB por 10K correos
 
-## Advertencia
+---
 
-⚠️ Este sistema procesa datos potencialmente sensibles. Úsalo de manera ética y responsable, cumpliendo con las regulaciones de protección de datos aplicables.
+## ⚡ Performance
+
+- **Análisis completo**: 12-18 horas (192K correos)
+- **Con motor inteligente**: Ahorra ~20 horas
+- **Dashboard**: Carga en <3 segundos
+- **Velocidad**: ~2-4 correos/segundo
+
+---
+
+## 🔥 Uso del Dashboard
+
+```bash
+./launch_dashboard.sh
+```
+
+Abre navegador en: `http://localhost:8501`
+
+**Características:**
+- Tema matrix (fondo negro, verde neón)
+- Calavera animada para riesgo >80%
+- Sirena roja parpadeante
+- Filtros dinámicos
+- Inspector forense
+- Mapas de calor
+- Ranking de negligencia
+
+---
+
+## 📊 Salidas Generadas
+
+- `data/processed/processed_emails.json` - Datos estructurados
+- `data/reports/fenix_report_*.json` - Reporte ejecutivo
+- `data/reports/emails_export_*.csv` - Exportación CSV
+- `assets/graphs/*.html` - Visualizaciones interactivas
+
+---
+
+## ⚠️ Advertencia
+
+Este sistema procesa datos potencialmente sensibles. Úsalo de manera ética 
+y responsable, cumpliendo con regulaciones de protección de datos.
+
+**Fénix V2** está diseñado para:
+- Análisis forense de incidentes
+- Auditorías de seguridad
+- Reportes de impacto
+- Concientización pública (con datos anonimizados)
+
+---
+
+## 🎓 Créditos
+
+**Proyecto Fénix V2** - Sistema de Inteligencia Forense  
+Desarrollado para exponer la magnitud de filtraciones masivas en LATAM

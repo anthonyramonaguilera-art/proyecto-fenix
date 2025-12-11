@@ -73,9 +73,54 @@ class CountryConfig:
             'tlds': ['.ar', '.com.ar', '.gob.ar', '.gov.ar'],
             'id_patterns': [r'\b\d{7,8}\b', r'\b\d{2}-\d{8}-\d{1}\b'],  # DNI, CUIT
             'currency': ['$', 'ARS', 'pesos', 'pesos argentinos'],
-            'institutions': ['AFIP', 'ANSES', 'RENAPER', 'Banco Nación', 'BCRA', 
-                           'Banco Galicia', 'Banco Santander', 'BBVA'],
-            'keywords': ['DNI', 'CUIT', 'CUIL', 'CDI', 'Monotributo', 'IIBB', 'CBU']
+            'institutions': [
+                # GOBIERNO NACIONAL
+                'AFIP', 'ANSES', 'RENAPER', 'PAMI', 'IGJ', 'CNV', 'SSN',
+                'Ministerio de Economía', 'Ministerio del Interior', 'ARBA',
+                'Administración de Infracciones', 'Migraciones', 'Aduana',
+                
+                # BANCOS PRINCIPALES (detectados en análisis)
+                'Banco Nación', 'Banco Santander Rio', 'Banco Galicia', 'BBVA',
+                'Banco Macro', 'Banco Supervielle', 'Banco Patagonia',
+                'ICBC', 'Banco Ciudad', 'Banco Provincia', 'HSBC',
+                'Credicoop', 'Banco Comafi', 'Banco Piano', 'Brubank',
+                'Mercado Pago', 'Ualá', 'Naranja X', 'BACS',
+                
+                # ENTIDADES FINANCIERAS
+                'BCRA', 'Banco Central', 'UIF', 'CNV',
+                
+                # OBRAS SOCIALES Y SALUD
+                'OSDE', 'Swiss Medical', 'Galeno', 'IOMA', 'OSPF',
+                'OSECAC', 'OSDOP', 'OSPE', 'Sancor Salud', 'Medifé',
+                
+                # ASEGURADORAS (detectadas)
+                'Zurich', 'Mercantil Andina', 'La Caja', 'Federación Patronal',
+                'Allianz', 'Sancor Seguros', 'Río Uruguay', 'Provincia Seguros',
+                'Nación Seguros', 'Galicia Seguros', 'Mapfre', 'Berkley',
+                
+                # TELECOMUNICACIONES
+                'Telecom', 'Movistar', 'Claro', 'Personal', 'Tuenti',
+                'Fibertel', 'Cablevision', 'Flow', 'DirecTV',
+                
+                # SERVICIOS PÚBLICOS
+                'Edenor', 'Edesur', 'Metrogas', 'Camuzzi', 'Aysa',
+                'Aguas Argentinas', 'Edelap', 'EPEC',
+                
+                # MUNICIPIOS Y COMUNAS
+                'Gobierno de Buenos Aires', 'Municipalidad de Córdoba',
+                'Ciudad de Buenos Aires', 'Rosario', 'Mendoza',
+                'La Plata', 'AGIP CABA', 'Rentas CABA',
+                
+                # TRANSPORTE
+                'Flecha Bus', 'Chevallier', 'Via Bariloche', 'Andesmar',
+                'SUBE', 'Metrovías', 'Aerolíneas Argentinas',
+                
+                # JUSTICIA Y LEGAL
+                'Poder Judicial', 'Juzgado', 'Fiscalía', 'Defensoría',
+                'Ministerio Público', 'Colegio de Abogados'
+            ],
+            'keywords': ['DNI', 'CUIT', 'CUIL', 'CDI', 'Monotributo', 'IIBB', 'CBU', 
+                        'CVU', 'SUBE', 'Resumen', 'Vencimiento', 'Factura']
         },
         'Chile': {
             'code': 'CL',
@@ -91,9 +136,45 @@ class CountryConfig:
             'tlds': ['.co', '.com.co', '.gov.co'],
             'id_patterns': [r'\b\d{6,10}\b', r'\b\d{3}\.\d{3}\.\d{3}\b'],  # Cédula
             'currency': ['$', 'COP', 'pesos colombianos'],
-            'institutions': ['DIAN', 'EPS', 'Sisbén', 'Bancolombia', 'Davivienda',
-                           'COLPENSIONES', 'Banco de Bogotá'],
-            'keywords': ['Cédula', 'NIT', 'NUIP', 'EPS', 'Cédula de Ciudadanía']
+            'institutions': [
+                # GOBIERNO NACIONAL
+                'DIAN', 'Sisbén', 'Registraduría', 'Migración Colombia',
+                'Supersalud', 'Superfinanciera', 'SIC', 'Contraloría',
+                'Procuraduría', 'Ministerio de Hacienda',
+                
+                # ALCALDÍAS Y MUNICIPIOS (detectado: Tigo)
+                'Alcaldía de Bogotá', 'Secretaría de Hacienda Bogotá',
+                'Alcaldía de Medellín', 'Alcaldía de Cali',
+                'Alcaldía de Barranquilla', 'Alcaldía de Cartagena',
+                
+                # BANCOS PRINCIPALES
+                'Bancolombia', 'Davivienda', 'Banco de Bogotá', 'BBVA Colombia',
+                'Banco Popular', 'Banco Occidente', 'Banco AV Villas',
+                'Banco Agrario', 'Colpatria', 'Banco Caja Social',
+                'Nequi', 'Daviplata', 'Banco Falabella', 'Scotiabank Colpatria',
+                
+                # EPS Y SALUD
+                'Sura EPS', 'Sanitas', 'Compensar', 'Cafesalud',
+                'Nueva EPS', 'Famisanar', 'Coomeva', 'Medimás',
+                'Salud Total', 'Cruz Blanca', 'SOS',
+                
+                # PENSIONES Y CESANTÍAS
+                'COLPENSIONES', 'Porvenir', 'Protección', 'Colfondos',
+                'Old Mutual', 'Skandia',
+                
+                # TELECOMUNICACIONES (detectado)
+                'Tigo', 'Claro', 'Movistar', 'WOM', 'ETB', 'DirecTV',
+                
+                # SERVICIOS PÚBLICOS
+                'Codensa', 'Enel', 'EPM', 'Acueducto Bogotá',
+                'Gas Natural', 'Vanti',
+                
+                # TRANSPORTE
+                'TransMilenio', 'Metro de Medellín', 'Avianca',
+                'LATAM', 'Wingo'
+            ],
+            'keywords': ['Cédula', 'NIT', 'NUIP', 'EPS', 'Cédula de Ciudadanía',
+                        'Radicado', 'Facturas', 'Recibo', 'Paz y Salvo']
         },
         'México': {
             'code': 'MX',
@@ -118,27 +199,88 @@ class CountryConfig:
             'tlds': ['.pe', '.com.pe', '.gob.pe'],
             'id_patterns': [r'\b\d{8}\b', r'\b\d{11}\b'],  # DNI, RUC
             'currency': ['S/', 'S/.', 'PEN', 'soles', 'nuevo sol'],
-            'institutions': ['SUNAT', 'Essalud', 'BCP', 'Interbank', 'BBVA Perú',
-                           'Scotiabank Perú', 'ONP', 'AFP'],
-            'keywords': ['DNI', 'RUC', 'Carné de extranjería', 'Partida de nacimiento']
+            'institutions': [
+                # GOBIERNO
+                'SUNAT', 'Essalud', 'RENIEC', 'Migraciones',
+                'Ministerio de Economía', 'SBS', 'SUNARP',
+                
+                # BANCOS
+                'BCP', 'Interbank', 'BBVA Perú', 'Scotiabank Perú',
+                'Banco de la Nación', 'Banco Pichincha Perú',
+                'BANBIF', 'Banco Falabella', 'Yape', 'Plin',
+                
+                # PENSIONES
+                'ONP', 'AFP Integra', 'AFP Prima', 'AFP Profuturo', 'AFP Habitat',
+                
+                # TELCOS
+                'Claro Perú', 'Movistar Perú', 'Entel', 'Bitel',
+                
+                # SERVICIOS
+                'Luz del Sur', 'Enel Perú',  'Sedapal'
+            ],
+            'keywords': ['DNI', 'RUC', 'Carné de extranjería', 'Partida de nacimiento',
+                        'Boleta', 'Comprobante']
         },
         'Ecuador': {
             'code': 'EC',
             'tlds': ['.ec', '.com.ec', '.gob.ec'],
             'id_patterns': [r'\b\d{10}\b', r'\b\d{13}\b'],  # Cédula, RUC
             'currency': ['$', 'USD', 'dólares'],
-            'institutions': ['SRI', 'IESS', 'Banco Pichincha', 'Banco Guayaquil',
-                           'Produbanco', 'Banco del Pacífico'],
-            'keywords': ['Cédula', 'RUC', 'Papeleta de votación']
+            'institutions': [
+                # GOBIERNO
+                'SRI', 'IESS', 'Registro Civil', 'Ministerio de Salud',
+                'Ministerio de Finanzas', 'ARCH', 'ANT',
+                
+                # BANCOS (detectado: Banco Guayaquil)
+                'Banco Pichincha', 'Banco Guayaquil', 'Produbanco',
+                'Banco del Pacífico', 'Banco Internacional', 'Banco Bolivariano',
+                'Banco Austro', 'Banco Machala', 'Ban Ecuador',
+                
+                # SEGUROS
+                'Seguros Equinoccial', 'Seguros Colonial',
+                
+                # TELCOS
+                'CNT', 'Claro Ecuador', 'Movistar Ecuador',
+                
+                # SERVICIOS
+                'EMELEC', 'CNEL', 'EMAPA', 'ETAPA'
+            ],
+            'keywords': ['Cédula', 'RUC', 'Papeleta de votación', 'RISE']
         },
         'Venezuela': {
             'code': 'VE',
             'tlds': ['.ve', '.com.ve', '.gob.ve'],
             'id_patterns': [r'\b[VEJPGvejpg]-?\d{5,8}\b'],  # Cédula, RIF
             'currency': ['Bs', 'Bs.', 'VES', 'bolívares', '$', 'USD'],
-            'institutions': ['SENIAT', 'IVSS', 'Banco de Venezuela', 'Banesco',
-                           'Mercantil', 'Provincial'],
-            'keywords': ['Cédula', 'RIF', 'Carnet de la patria']
+            'institutions': [
+                # GOBIERNO NACIONAL (críticos detectados)
+                'SENIAT', 'SAIME', 'IVSS', 'CNE', 'SUNDEE',
+                'Contraloría General', 'Ministerio del Poder Popular',
+                'Aduanas de Venezuela', 'CADIVI', 'CENCOEX',
+                
+                # ALCALDÍAS Y MUNICIPIOS
+                'Alcaldía de Caracas', 'Alcaldía de Maracaibo',
+                'Alcaldía de Valencia', 'Alcaldía de Barquisimeto',
+                'SENIAT Caracas', 'SENIAT Zulia',
+                
+                # BANCOS (detectados: Banesco, Venezolano, Provincial)
+                'Banco de Venezuela', 'Banesco', 'Mercantil', 'Provincial',
+                'Banco Bicentenario', 'Banco Venezolano de Crédito',
+                'Banco del Tesoro', 'Bancaribe', 'BOD', 'Exterior',
+                'Banco Nacional de Crédito', 'BFC', 'Sofitasa',
+                '100% Banco', 'Activo', 'Banco Plaza',
+                
+                # TELECOMUNICACIONES
+                'Movistar Venezuela', 'Digitel', 'CANTV', 'Inter',
+                
+                # SERVICIOS PÚBLICOS
+                'CORPOELEC', 'Hidrocapital', 'PDVSA Gas',
+                
+                # TRANSPORTE
+                'Conviasa', 'Venezolana', 'IPOSTEL'
+            ],
+            'keywords': ['Cédula', 'RIF', 'Carnet de la patria', 'NIT',
+                        'Planilla', 'Declaración', 'IVA', 'ISLR']
         },
         'Uruguay': {
             'code': 'UY',
@@ -195,8 +337,19 @@ class CountryConfig:
             'tlds': ['.gt', '.com.gt', '.gob.gt'],
             'id_patterns': [r'\b\d{4}\s?\d{5}\s?\d{4}\b'],  # DPI
             'currency': ['Q', 'GTQ', 'quetzales'],
-            'institutions': ['SAT', 'IGSS', 'Banrural', 'Banco Industrial', 'BAM'],
-            'keywords': ['DPI', 'CUI', 'NIT', 'Pasaporte']
+            'institutions': [
+                #GOBIERNO
+                'SAT', 'IGSS', 'RENAP', 'Migración Guatemala',
+                
+                # BANCOS (detectado: Promerica)
+                'Banrural', 'Banco Industrial', 'BAM',
+                'Banco Promerica', 'Banco G&T Continental',
+                'Banc Credomatic', 'Banco Agrom ercantil',
+                
+                # TELCOS
+                'Tigo Guatemala', 'Claro Guatemala', 'Movistar Guatemala'
+            ],
+            'keywords': ['DPI', 'CUI', 'NIT', 'Pasaporte', 'Constancia', 'Certificación']
         },
         'Honduras': {
             'code': 'HN',
